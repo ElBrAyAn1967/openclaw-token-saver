@@ -1,0 +1,17 @@
+{
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "anthropic/claude-3-5-haiku-20241022"
+      },
+      "thinkingDefault": "off",
+      "contextTokens": 80000,
+      "contextPruning": {
+        "mode": "cache-ttl",
+        "ttl": "5m",
+        "keepLastAssistants": 1,
+        "softTrimRatio": 0.4
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "anthropic/claude-opus-4-5-20251101"
+      },
+      "thinkingDefault": "high",
+      "contextTokens": 200000,
+      "contextPruning": {
+        "mode": "cache-ttl",
+        "ttl": "30m",
+        "keepLastAssistants": 5,
+        "softTrimRatio": 0.8
+      }
+    }
+  }
+}

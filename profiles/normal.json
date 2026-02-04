@@ -1,0 +1,17 @@
+{
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "anthropic/claude-sonnet-4-5-20250929"
+      },
+      "thinkingDefault": "low",
+      "contextTokens": 150000,
+      "contextPruning": {
+        "mode": "cache-ttl",
+        "ttl": "15m",
+        "keepLastAssistants": 3,
+        "softTrimRatio": 0.6
+      }
+    }
+  }
+}

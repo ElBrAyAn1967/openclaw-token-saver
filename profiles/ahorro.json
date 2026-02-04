@@ -1,0 +1,18 @@
+{
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "anthropic/claude-3-5-haiku-20241022",
+        "fallbacks": ["anthropic/claude-sonnet-4-5-20250929"]
+      },
+      "thinkingDefault": "off",
+      "contextTokens": 100000,
+      "contextPruning": {
+        "mode": "cache-ttl",
+        "ttl": "10m",
+        "keepLastAssistants": 2,
+        "softTrimRatio": 0.5
+      }
+    }
+  }
+}
