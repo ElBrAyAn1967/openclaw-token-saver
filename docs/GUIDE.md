@@ -4,360 +4,242 @@
 
 - [Introducción](#introducción)
 - [Instalación](#instalación)
-- [Uso Básico](#uso-básico)
-- [Perfiles Detallados](#perfiles-detallados)
+- [Uso](#uso)
+- [Perfiles](#perfiles)
 - [Personalización](#personalización)
 - [Troubleshooting](#troubleshooting)
 
 ## Introducción
 
-OpenClaw Token Saver es un sistema de perfiles optimizados que te permite reducir el consumo de tokens en OpenClaw sin perder la funcionalidad esencial.
+OpenClaw Token Saver es un sistema de perfiles que modifica la configuración de OpenClaw para optimizar el uso de tokens según tus necesidades.
 
 ### ¿Por qué usar esto?
 
 - 💰 **Ahorra dinero** - Reduce costos de API hasta un 85%
 - ⚡ **Respuestas más rápidas** - Modelos más ligeros = menor latencia
-- 🎯 **Configuración inteligente** - Perfiles optimizados para cada caso de uso
-- 🔄 **Cambio instantáneo** - Switch entre modos con un solo comando
+- 🎯 **Configuración inteligente** - Perfiles optimizados
+- 🔄 **Cambio instantáneo** - Un comando y listo
 
 ## Instalación
 
-### Instalación Automática (Recomendada)
+### Automática (Recomendada)
 
 ```bash
+git clone https://github.com/ElBrAyAn1967/openclaw-token-saver.git
 cd openclaw-token-saver
+chmod +x install.sh
 ./install.sh
 ```
 
-### Instalación Manual
+### Manual
 
-1. **Copiar plugin:**
 ```bash
-cp -r plugin/token-modes ~/.openclaw/extensions/
-```
-
-2. **Copiar perfiles:**
-```bash
+# 1. Copiar perfiles
+mkdir -p ~/.openclaw/profiles
 cp profiles/*.json ~/.openclaw/profiles/
+
+# 2. Instalar comandos
+chmod +x scripts/*.sh
+mkdir -p ~/.local/bin
+ln -s $(pwd)/scripts/ahorro.sh ~/.local/bin/oc-ahorro
+ln -s $(pwd)/scripts/normal.sh ~/.local/bin/oc-normal
+ln -s $(pwd)/scripts/turbo.sh ~/.local/bin/oc-turbo
+ln -s $(pwd)/scripts/ultra.sh ~/.local/bin/oc-ultra
+ln -s $(pwd)/scripts/modos.sh ~/.local/bin/oc-modos
+
+# 3. Agregar al PATH (si no está)
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
 ```
 
-3. **Habilitar plugin:**
-```bash
-openclaw plugins enable token-modes
-openclaw gateway restart
-```
-
-### Verificar Instalación
-
-```bash
-# Ver comandos disponibles
-openclaw modos
-
-# Verificar plugin cargado
-openclaw plugins list | grep token-modes
-```
-
-## Uso Básico
-
-### Cambiar de Modo
+### Verificar
 
 ```bash
-# Modo AHORRO (recomendado para uso diario)
-openclaw ahorro
-
-# Modo NORMAL (balance entre calidad y costo)
-openclaw normal
-
-# Modo TURBO (máxima calidad para tareas complejas)
-openclaw turbo
-
-# Modo ULTRA (máximo ahorro para tareas simples)
-openclaw ultra
+oc-modos
 ```
 
-### Ver Modos Disponibles
+## Uso
+
+### Comandos disponibles
+
+| Comando | Descripción |
+|---------|-------------|
+| `oc-ahorro` | Activa modo AHORRO (72% savings) ⭐ |
+| `oc-normal` | Activa modo NORMAL (50% savings) |
+| `oc-turbo` | Activa modo TURBO (max quality) |
+| `oc-ultra` | Activa modo ULTRA (85% savings) |
+| `oc-modos` | Muestra todos los modos |
+
+### Workflow recomendado
 
 ```bash
-openclaw modos
+# Inicio del día - modo económico
+oc-ahorro
+
+# Bug difícil - necesitas más poder
+oc-turbo
+
+# Bug resuelto - vuelve a ahorrar
+oc-ahorro
 ```
 
-### Verificar Configuración Actual
+## Perfiles
 
-```bash
-# Ver modelo actual
-openclaw config get agents.defaults.model.primary
+### 🔥 ULTRA (85% ahorro)
 
-# Ver nivel de thinking
-openclaw config get agents.defaults.thinkingDefault
-
-# Ver tokens de contexto
-openclaw config get agents.defaults.contextTokens
-```
-
-## Perfiles Detallados
-
-### 🔥 Modo ULTRA (85% ahorro)
-
-**Configuración:**
-- Modelo: `claude-3-5-haiku-20241022`
-- Thinking: `off`
-- Context: `80,000 tokens`
-- Poda: Cada `5 minutos`
-
-**Ideal para:**
-- Scripts simples
-- Respuestas rápidas
-- Consultas de documentación
-- Comandos básicos
-
-**NO recomendado para:**
-- Debugging complejo
-- Arquitectura de sistemas
-- Code reviews extensos
-
-### 💰 Modo AHORRO (72% ahorro) ⭐ RECOMENDADO
-
-**Configuración:**
-- Modelo: `claude-3-5-haiku-20241022`
-- Fallback: `claude-sonnet-4-5-20250929`
-- Thinking: `off`
-- Context: `100,000 tokens`
-- Poda: Cada `10 minutos`
-
-**Ideal para:**
-- Desarrollo diario (90% de casos)
-- Edición de código
-- Scripts y automation
-- Testing
-- Documentación
-
-**Ventajas:**
-- Balance perfecto funcionalidad/costo
-- Suficiente para la mayoría de tareas
-- Fallback a Sonnet cuando se necesita
-
-### ⚖️ Modo NORMAL (50% ahorro)
-
-**Configuración:**
-- Modelo: `claude-sonnet-4-5-20250929`
-- Thinking: `low`
-- Context: `150,000 tokens`
-- Poda: Cada `15 minutos`
-
-**Ideal para:**
-- Code reviews
-- Refactoring
-- Arquitectura de sistemas
-- Debugging moderado
-- Pair programming
-
-**Ventajas:**
-- Mejor razonamiento
-- Mayor contexto
-- Bueno para sesiones largas
-
-### 🚀 Modo TURBO (0% ahorro - máxima calidad)
-
-**Configuración:**
-- Modelo: `claude-opus-4-5-20251101`
-- Thinking: `high`
-- Context: `200,000 tokens`
-- Poda: Cada `30 minutos`
-
-**Ideal para:**
-- Debugging complejo
-- Diseño de arquitectura
-- Code reviews críticos
-- Optimizaciones difíciles
-- Problemas complejos
-
-**Ventajas:**
-- Máxima capacidad de razonamiento
-- Mayor contexto disponible
-- Mejor para problemas difíciles
-
-## Personalización
-
-### Editar Perfiles Existentes
-
-Los perfiles están en `~/.openclaw/profiles/`:
-
-```bash
-# Editar perfil de ahorro
-nano ~/.openclaw/profiles/ahorro.json
-```
-
-### Crear Perfil Personalizado
-
-1. **Copiar perfil base:**
-```bash
-cp ~/.openclaw/profiles/ahorro.json ~/.openclaw/profiles/custom.json
-```
-
-2. **Editar configuración:**
 ```json
 {
-  "agents": {
-    "defaults": {
-      "model": {
-        "primary": "anthropic/claude-3-5-haiku-20241022"
-      },
-      "thinkingDefault": "off",
-      "contextTokens": 120000,
-      "contextPruning": {
-        "mode": "cache-ttl",
-        "ttl": "12m",
-        "keepLastAssistants": 2,
-        "softTrimRatio": 0.5
-      }
-    }
-  }
+  "model": "claude-3-5-haiku-latest",
+  "thinking": "off",
+  "context": "80k",
+  "cache-ttl": "5m"
 }
 ```
 
-3. **Aplicar perfil:**
-```bash
-# Método 1: Copiar manualmente
-cp ~/.openclaw/profiles/custom.json ~/.openclaw/openclaw.json
-openclaw gateway restart
+**Ideal para:** Scripts simples, consultas rápidas, documentación.
 
-# Método 2: Usar jq para merge
-jq -s '.[0] * .[1]' ~/.openclaw/openclaw.json ~/.openclaw/profiles/custom.json > /tmp/merged.json
-mv /tmp/merged.json ~/.openclaw/openclaw.json
-openclaw gateway restart
+### 💰 AHORRO (72% ahorro) ⭐
+
+```json
+{
+  "model": "claude-3-5-haiku-latest",
+  "fallback": "claude-sonnet-4-5",
+  "thinking": "off",
+  "context": "100k",
+  "cache-ttl": "10m"
+}
 ```
 
-### Parámetros Configurables
+**Ideal para:** 90% del trabajo diario.
 
-| Parámetro | Descripción | Valores |
-|-----------|-------------|---------|
-| `model.primary` | Modelo principal | `haiku`, `sonnet`, `opus` |
-| `model.fallbacks` | Modelos de respaldo | Array de modelos |
-| `thinkingDefault` | Nivel de razonamiento | `off`, `low`, `high` |
-| `contextTokens` | Tokens de contexto | `80000` - `200000` |
-| `contextPruning.ttl` | Tiempo de poda | `5m`, `10m`, `15m`, `30m` |
-| `keepLastAssistants` | Mantener últimos mensajes | `1` - `5` |
+### ⚖️ NORMAL (50% ahorro)
+
+```json
+{
+  "model": "claude-sonnet-4-5",
+  "thinking": "low",
+  "context": "150k",
+  "cache-ttl": "15m"
+}
+```
+
+**Ideal para:** Code reviews, refactoring, debugging moderado.
+
+### 🚀 TURBO (0% ahorro)
+
+```json
+{
+  "model": "claude-opus-4-5",
+  "thinking": "high",
+  "context": "200k",
+  "cache-ttl": "30m"
+}
+```
+
+**Ideal para:** Problemas complejos, arquitectura, debugging difícil.
+
+## Personalización
+
+### Editar perfil existente
+
+```bash
+nano ~/.openclaw/profiles/ahorro.json
+```
+
+### Crear perfil custom
+
+1. Copiar base:
+```bash
+cp ~/.openclaw/profiles/ahorro.json ~/.openclaw/profiles/mi-perfil.json
+```
+
+2. Editar:
+```bash
+nano ~/.openclaw/profiles/mi-perfil.json
+```
+
+3. Crear script:
+```bash
+cp scripts/ahorro.sh scripts/mi-perfil.sh
+# Editar la línea PROFILE="$PROFILES_DIR/mi-perfil.json"
+ln -s $(pwd)/scripts/mi-perfil.sh ~/.local/bin/oc-miperfil
+```
+
+### Parámetros configurables
+
+| Parámetro | Valores |
+|-----------|---------|
+| `model.primary` | Cualquier modelo de Anthropic |
+| `model.fallbacks` | Array de modelos backup |
+| `thinkingDefault` | `off`, `low`, `high` |
+| `contextTokens` | `80000` - `200000` |
+| `contextPruning.ttl` | `5m`, `10m`, `15m`, `30m` |
 
 ## Troubleshooting
 
-### El comando no se encuentra
+### "command not found"
 
 ```bash
-# Verificar que el plugin esté cargado
-openclaw plugins list | grep token-modes
+# Verificar PATH
+echo $PATH | grep -q ".local/bin" || echo "No está en PATH"
 
-# Si no aparece, habilitarlo
-openclaw plugins enable token-modes
-openclaw gateway restart
+# Agregar al PATH
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
+```
+
+### "Perfil no encontrado"
+
+```bash
+# Verificar perfiles instalados
+ls ~/.openclaw/profiles/
+
+# Reinstalar
+./install.sh
+```
+
+### "gateway.json no encontrado"
+
+OpenClaw no está configurado. Ejecuta:
+```bash
+openclaw configure
 ```
 
 ### El modo no se aplica
 
 ```bash
-# Verificar configuración actual
-openclaw config get agents.defaults.model.primary
-
 # Reiniciar gateway manualmente
 openclaw gateway restart
 
-# Verificar logs
+# Ver logs
 openclaw logs --follow
 ```
 
-### Error de configuración
+### Restaurar configuración
 
 ```bash
-# Ejecutar doctor
-openclaw doctor --fix
+# Los scripts hacen backup automático
+ls ~/.openclaw/gateway.json.backup*
 
-# Limpiar configuración inválida
-openclaw config unset tools
+# Restaurar
+cp ~/.openclaw/gateway.json.backup.FECHA ~/.openclaw/gateway.json
 openclaw gateway restart
 ```
 
-### Gateway no reinicia
+## FAQ
 
-```bash
-# Ver estado del servicio
-systemctl --user status openclaw-gateway
+**¿Puedo usar esto con otros proveedores (OpenAI, etc)?**
 
-# Reiniciar manualmente
-systemctl --user restart openclaw-gateway
+Sí, solo edita los perfiles y cambia los nombres de los modelos.
 
-# Ver logs del sistema
-journalctl --user -u openclaw-gateway -f
-```
+**¿Los cambios son permanentes?**
 
-### Perfiles desaparecen
+Sí, modifican `gateway.json`. Pero siempre se hace backup.
 
-```bash
-# Reinstalar perfiles
-cd openclaw-token-saver
-cp profiles/*.json ~/.openclaw/profiles/
-```
+**¿Funciona en Windows?**
 
-## Mejores Prácticas
-
-### Workflow Recomendado
-
-1. **Por defecto:** Usa `ahorro` para trabajo diario
-2. **Para debugging:** Cambia a `normal`
-3. **Problemas complejos:** Usa `turbo` temporalmente
-4. **Scripts simples:** Suficiente con `ultra`
-
-### Optimización de Costos
-
-```bash
-# Inicio del día (trabajo general)
-openclaw ahorro
-
-# Encontraste un bug difícil
-openclaw turbo
-
-# Terminaste el debugging, vuelve al modo económico
-openclaw ahorro
-```
-
-### Monitoreo de Uso
-
-```bash
-# Ver sesiones activas
-openclaw sessions list
-
-# Ver estado del gateway
-openclaw status
-
-# Ver logs en tiempo real
-openclaw logs --follow
-```
-
-## Comandos Útiles
-
-```bash
-# Ver todos los comandos disponibles
-openclaw --help
-
-# Ver comandos del plugin
-openclaw modos
-
-# Ver información del plugin
-openclaw plugins info token-modes
-
-# Deshabilitar temporalmente
-openclaw plugins disable token-modes
-
-# Habilitar de nuevo
-openclaw plugins enable token-modes
-```
-
-## Soporte
-
-¿Necesitas ayuda?
-
-- 📖 [Documentación de OpenClaw](https://docs.openclaw.ai)
-- 🐛 [Reportar un bug](https://github.com/tu-usuario/openclaw-token-saver/issues)
-- 💬 [Discord de OpenClaw](https://discord.gg/openclaw)
+Los scripts son bash. Necesitas WSL o Git Bash.
 
 ---
 
-**¡Happy saving! 💰**
+¿Más preguntas? [Abre un issue](https://github.com/ElBrAyAn1967/openclaw-token-saver/issues)

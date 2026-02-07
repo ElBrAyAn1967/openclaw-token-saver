@@ -2,8 +2,8 @@
   "agents": {
     "defaults": {
       "model": {
-        "primary": "anthropic/claude-3-5-haiku-20241022",
-        "fallbacks": ["anthropic/claude-sonnet-4-5-20250929"]
+        "primary": "anthropic/claude-3-5-haiku-latest",
+        "fallbacks": ["anthropic/claude-sonnet-4-5-20250514"]
       },
       "thinkingDefault": "off",
       "contextTokens": 100000,
